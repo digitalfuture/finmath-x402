@@ -1,0 +1,17 @@
+{
+  "name": "finmath-x402",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic VAT/tax engine (exact integer-cent math, EU reverse charge), IBAN/SWIFT/LEI/VAT validator & global business-days calendar via x402 (Base USDC) and Remote MCP.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/run.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.digitalfuture/finmath-x402",
+  "title": "FinMath — VAT/Tax, IBAN/LEI Validator & Business Days",
+  "description": "Deterministic VAT/tax math, IBAN/SWIFT/LEI validator & global business-days API via x402 & MCP.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/digitalfuture/finmath-x402",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://finmath.pulauberapi.workers.dev/mcp"
+    }
+  ]
+}
