@@ -1,0 +1,75 @@
+{
+  "title": "FinMath Tax, IBAN/LEI & Business-Days Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "action": {
+      "title": "Action",
+      "type": "string",
+      "description": "vat (VAT/GST breakdown), validate_id (ISO IBAN/SWIFT/LEI/EU VAT), or business_days (US/UK/EU_TARGET/SG/JP calendar).",
+      "enum": ["vat", "validate_id", "business_days"],
+      "default": "vat",
+      "editor": "select"
+    },
+    "amount": {
+      "title": "Amount (for vat)",
+      "type": "number",
+      "description": "Monetary amount to calculate VAT/GST on.",
+      "default": 100
+    },
+    "country": {
+      "title": "Country Code (for vat)",
+      "type": "string",
+      "description": "2-letter ISO country code (e.g. DE, FR, GB, SG, AU, JP, ID).",
+      "default": "DE",
+      "editor": "textfield"
+    },
+    "inclusive": {
+      "title": "Tax Inclusive? (for vat)",
+      "type": "boolean",
+      "description": "Set true if the input amount already includes VAT/GST.",
+      "default": false
+    },
+    "value": {
+      "title": "Identifier Value (for validate_id)",
+      "type": "string",
+      "description": "IBAN, SWIFT/BIC, LEI, or EU VAT number.",
+      "editor": "textfield",
+      "prefill": "DE89370400440532013000"
+    },
+    "idType": {
+      "title": "ID Type (Optional)",
+      "type": "string",
+      "description": "Optional explicit identifier type; auto-detected when omitted.",
+      "enum": ["iban", "swift", "lei", "vat"],
+      "editor": "select"
+    },
+    "startDate": {
+      "title": "Start Date (YYYY-MM-DD, for business_days)",
+      "type": "string",
+      "description": "Start ISO date for business-days calculation.",
+      "editor": "textfield",
+      "prefill": "2026-12-25"
+    },
+    "endDate": {
+      "title": "End Date (Optional, YYYY-MM-DD)",
+      "type": "string",
+      "description": "End ISO date for counting business days between two dates.",
+      "editor": "textfield"
+    },
+    "addDays": {
+      "title": "Add Business Days (Optional)",
+      "type": "integer",
+      "description": "Number of business days to add (or subtract) from startDate.",
+      "default": 5
+    },
+    "calendar": {
+      "title": "Holiday Calendar",
+      "type": "string",
+      "description": "Jurisdiction holiday calendar to exclude.",
+      "enum": ["US", "UK", "EU_TARGET", "SG", "JP"],
+      "default": "EU_TARGET",
+      "editor": "select"
+    }
+  }
+}
