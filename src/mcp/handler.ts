@@ -21,12 +21,15 @@ interface JsonRpcRequest {
 const MCP_TOOLS = [
   {
     name: "finmath_info",
+    title: "FinMath Info & Pricing",
     description:
       "Free tool returning FinMath capabilities, supported jurisdictions/calendars, and pricing in Base Mainnet USDC (x402 v1/v2 or prepaid fm_live_ API key).",
     inputSchema: { type: "object", properties: {} },
+    annotations: { title: "FinMath Info & Pricing", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: "claim_usdc_api_key",
+    title: "Claim Prepaid Base USDC API Key",
     description:
       "Free tool to claim or top up a self-serve prepaid API key from a Base Mainnet USDC transfer (>= $0.10 USDC) for clients without an x402 wallet.",
     inputSchema: {
@@ -37,9 +40,11 @@ const MCP_TOOLS = [
         apiKey: { type: "string", description: "Optional existing fm_live_... key to top up" },
       },
     },
+    annotations: { title: "Claim Prepaid Base USDC API Key", readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   },
   {
     name: "calculate_vat_tax",
+    title: "Calculate Global VAT/GST/Sales Tax",
     description:
       "Paid ($0.001 USDC via x402 or X-API-Key). Exact integer-cent VAT/GST/Sales Tax math across 40+ jurisdictions (EU-27, GB, CH, NO, AU, NZ, JP, SG, CA, AE, IN, US states) with automatic EU B2B reverse-charge detection.",
     inputSchema: {
@@ -56,9 +61,11 @@ const MCP_TOOLS = [
         sellerVatId: { type: "string" },
       },
     },
+    annotations: { title: "Calculate Global VAT/GST/Sales Tax", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: "validate_financial_id",
+    title: "Validate IBAN, SWIFT/BIC, LEI & VAT ID",
     description:
       "Paid ($0.001 USDC via x402 or X-API-Key). Deterministic validator for ISO 13616 IBAN (75+ countries, MOD-97-10), ISO 9362 SWIFT/BIC, ISO 17442 LEI (MOD-97-10), and EU/UK/CH VAT IDs.",
     inputSchema: {
@@ -69,9 +76,11 @@ const MCP_TOOLS = [
         value: { type: "string" },
       },
     },
+    annotations: { title: "Validate IBAN, SWIFT/BIC, LEI & VAT ID", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: "calculate_business_days",
+    title: "Calculate Business Days & Holidays",
     description:
       "Paid ($0.001 USDC via x402 or X-API-Key). Settlement/business-day add, diff, and holiday check across US (NYSE/Federal), UK, EU_TARGET, SG, and JP calendars with following/preceding/modified_following roll conventions.",
     inputSchema: {
@@ -87,6 +96,7 @@ const MCP_TOOLS = [
         customHolidays: { type: "array", items: { type: "string" } },
       },
     },
+    annotations: { title: "Calculate Business Days & Holidays", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
 ];
 
