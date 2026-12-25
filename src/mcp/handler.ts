@@ -178,7 +178,7 @@ export async function handleMcpRequest(
                 paymentMethods: [
                   "x402 v2 / v1 header (PAYMENT-SIGNATURE / X-PAYMENT) or MCP params._meta['x402/payment']",
                   "Prepaid Base USDC API Key (X-API-Key: fm_live_... via claim_usdc_api_key)",
-                  "Card / Apple Pay Prepaid Key (X-API-Key: DF_LIVE_-... via ${POLAR_CHECKOUT_URL} — works across all 8 DigitalFuture services)",
+                  `Card / Apple Pay Prepaid Key (X-API-Key: DF_LIVE_-... via ${POLAR_CHECKOUT_URL} — works across all 8 DigitalFuture services)`,
                 ],
                 prepaidApiKeys: {
                   prefix: "fm_live_",
