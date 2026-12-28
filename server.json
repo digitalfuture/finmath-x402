@@ -3,7 +3,7 @@
   "name": "io.github.digitalfuture/finmath-x402",
   "title": "FinMath — VAT/Tax, IBAN/LEI Validator & Business Days",
   "description": "Deterministic VAT/tax math, IBAN/SWIFT/LEI validator & global business-days API via x402 & MCP.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "repository": {
     "url": "https://github.com/digitalfuture/finmath-x402",
     "source": "github"

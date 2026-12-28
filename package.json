@@ -1,6 +1,6 @@
 {
   "name": "finmath-x402",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Deterministic VAT/tax engine (exact integer-cent math, EU reverse charge), IBAN/SWIFT/LEI/VAT validator & global business-days calendar via x402 (Base USDC) and Remote MCP.",
   "type": "module",

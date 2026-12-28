@@ -261,8 +261,55 @@ test("Pure x402 v2 challenge (no maxAmountRequired), v1 verify fallback, and MCP
       TEST_ENV,
       { store }
     )
-  ).json()) as { result: { tools: unknown[] } };
-  assert.equal(listJson.result.tools.length, 5);
+  ).json()) as {
+    result: {
+      tools: Array<{
+        name: string;
+        title?: string;
+        annotations?: Record<string, unknown>;
+        inputSchema?: { properties?: Record<string, { description?: string }> };
+      }>;
+    };
+  };
+  assert.deepEqual(
+    listJson.result.tools.map((t) => t.name),
+    ["get_finmath_info", "claim_usdc_api_key", "calculate_vat_tax", "validate_financial_id", "calculate_business_days"]
+  );
+  for (const tool of listJson.result.tools) {
+    assert.ok(tool.title && tool.title.length > 0, `Missing title on ${tool.name}`);
+    assert.ok(tool.annotations, `Missing annotations on ${tool.name}`);
+    for (const [p, d] of Object.entries(tool.inputSchema?.properties ?? {})) {
+      assert.ok(d.description && d.description.length > 5, `Missing description on ${tool.name}.${p}`);
+    }
+  }
+  const infoRes = await handleRequest(
+    new Request("https://fin.example/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "get_finmath_info", arguments: {} } }),
+    }),
+    TEST_ENV,
+    { store }
+  );
+  assert.equal(infoRes.status, 200);
+  const infoPayload = JSON.parse(((await infoRes.json()) as { result: { content: Array<{ text: string }> } }).result.content[0].text) as {
+    brandPortal: string;
+    storefronts: { apifyActor: { url: string }; agensiFinanceBundle: { priceUsd: number } };
+  };
+  assert.equal(infoPayload.brandPortal, "https://digitalfuture.cloud.run");
+  assert.equal(infoPayload.storefronts.apifyActor.url, "https://apify.com/digitalfuture/finmath-tax-iban-calendar");
+  assert.equal(infoPayload.storefronts.agensiFinanceBundle.priceUsd, 9);
+  const aliasRes = await handleRequest(
+    new Request("https://fin.example/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "finmath_info", arguments: {} } }),
+    }),
+    TEST_ENV,
+    { store }
+  );
+  assert.equal(aliasRes.status, 200);
+  assert.ok(((await aliasRes.json()) as { result: { content: Array<{ text: string }> } }).result.content[0].text.includes("FinMath"));
 });
 
 test("Self-Serve Base USDC API key claim (fm_live_), anti-double-claim, and paid deduction", async () => {
