@@ -1,5 +1,6 @@
 # FinMath — Deterministic VAT/Tax, IBAN/SWIFT/LEI Validator & Business Days (`x402` + Remote MCP)
 
+[![FinMath — Serverdex Report Card](https://serverdex.io/server/io-github-digitalfuture-finmath-x402/report-badge.svg)](https://serverdex.io/server/io-github-digitalfuture-finmath-x402?utm_source=report-badge)
 
 <!-- QUICK_PAY_START -->
 ## Quick Payment Options (Card or Crypto)
