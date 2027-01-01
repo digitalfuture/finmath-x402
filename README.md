@@ -1,16 +1,18 @@
 # FinMath — Deterministic VAT/Tax, IBAN/SWIFT/LEI Validator & Business Days (`x402` + Remote MCP)
 
 [![FinMath — Serverdex Report Card](https://serverdex.io/server/io-github-digitalfuture-finmath-x402/report-badge.svg)](https://serverdex.io/server/io-github-digitalfuture-finmath-x402?utm_source=report-badge)
+[![FinMath MCP on mcprush](https://mcprush.com/badge/finmath-vat-tax-iban-lei-validator-business-d-mcp/card.svg)](https://mcprush.com/to/finmath-vat-tax-iban-lei-validator-business-d-mcp?ref=badge)
 
 <!-- QUICK_PAY_START -->
 ## Quick Payment Options (Card or Crypto)
 
-- **💳 Card / Apple Pay (No crypto wallet required):** Buy a prepaid credit pack (**$5 / $10 / $20**, never expires) via [**Polar.sh Checkout**](https://buy.polar.sh/polar_cl_FJa66QZyMpP1QpVxGxYcrYiz4Qd4GBmGywNSV1uySi6) and pass `X-API-Key: DF_LIVE_-...` across **all 9 DigitalFuture REST API & Remote MCP services**.
+- **💳 Card / Apple Pay (No crypto wallet required):** Buy a prepaid credit pack (**$5 / $10 / $20**, never expires) via [**Polar.sh Checkout**](https://buy.polar.sh/polar_cl_FJa66QZyMpP1QpVxGxYcrYiz4Qd4GBmGywNSV1uySi6) and pass `X-API-Key: DF_LIVE_-...` across **all 11 DigitalFuture REST API & Remote MCP services**.
 - **⚡ Dual-Rail `x402` USDC (Pay-Per-Call, Zero API Key):**
   - **Base Mainnet (`eip155:8453`):** `0x09E9519dC2b8492E5A272945e15d70199B8aF6B4`
   - **Solana Mainnet (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`):** `5Krb4iAfhSUapx3Bq6P21WDRLGgCkpGPfHMexaM1kqKy`
 - **Apify Store (`$0.01`/calc):** https://apify.com/digitalfuture/finmath-tax-iban-calendar
 - **🚀 30-Second Quickstart (Claude Code, Cursor, LangGraph, OpenAI Agents):** https://github.com/digitalfuture/mcp-x402-quickstart
+- **Agents Index (Verified + Partner):** [io.github.digitalfuture/finmath-x402](https://agentsindex.org/agents/io-github-digitalfuture-finmath-x402/)
 <!-- QUICK_PAY_END -->
 
 Live endpoint: **https://finmath.pulauberapi.workers.dev**  
