@@ -206,7 +206,7 @@ export async function handleMcpRequest(
               {
                 name: env.APP_NAME || "FinMath",
                 version: env.APP_VERSION || "0.1.1",
-                brandPortal: "https://digitalfuture.cloud.run",
+                brandPortal: "https://digitalfuture.app",
                 network: env.X402_NETWORK || "eip155:8453",
                 asset: "USDC",
                 payTo: env.PAY_TO_ADDRESS || "",

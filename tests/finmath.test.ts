@@ -296,7 +296,7 @@ test("Pure x402 v2 challenge (no maxAmountRequired), v1 verify fallback, and MCP
     brandPortal: string;
     storefronts: { apifyActor: { url: string }; agensiFinanceBundle: { priceUsd: number } };
   };
-  assert.equal(infoPayload.brandPortal, "https://digitalfuture.cloud.run");
+  assert.equal(infoPayload.brandPortal, "https://digitalfuture.app");
   assert.equal(infoPayload.storefronts.apifyActor.url, "https://apify.com/digitalfuture/finmath-tax-iban-calendar");
   assert.equal(infoPayload.storefronts.agensiFinanceBundle.priceUsd, 9);
   const aliasRes = await handleRequest(
